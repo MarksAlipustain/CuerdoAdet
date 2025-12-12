@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Refined Light Theme */
+    --background: 0 0% 100%; /* White */
+    --foreground: 220 15% 18%; /* Slightly darker cool grey for better contrast */
+
+    --card: 0 0% 98.5%; /* Softer Light Grey for cards, slightly brighter */
+    --card-foreground: 220 15% 22%;
+
+    --popover: 0 0% 99%; /* Very light grey for popovers */
+    --popover-foreground: 220 15% 22%;
+
+    --primary: 200 85% 48%; /* Slightly deeper vibrant Blue */
+    --primary-foreground: 0 0% 100%; 
+
+    --secondary: 220 10% 92%; /* Lighter Cool Grey for secondary elements */
+    --secondary-foreground: 220 15% 28%;
+
+    --muted: 220 10% 88%; /* Muted grey for less emphasis */
+    --muted-foreground: 220 10% 50%; 
+
+    --accent: 250 70% 58%; /* Slightly adjusted Playful Purple */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%; /* Slightly deeper red */
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 10% 88%; /* Softer border color, aligned with muted */
+    --input: 220 10% 95%; /* Softer Input background, slightly brighter */
+    --ring: 200 85% 52%; /* Primary color for rings, slightly adjusted */
+
+    --radius: 0.65rem; /* Consistent radius */
+
+    --chart-1: 200 70% 50%;
+    --chart-2: 250 60% 55%;
+    --chart-3: 30 80% 60%;
+    --chart-4: 150 65% 45%;
+    --chart-5: 330 75% 65%;
+
+    --sidebar-background: 0 0% 97%; /* Adjusted for light theme */
+    --sidebar-foreground: 220 15% 20%;
+    --sidebar-primary: 200 85% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 70% 58%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 10% 80%;
+    --sidebar-ring: 200 85% 52%;
+  }
+
+  .dark {
+    /* Refined Dark Theme */
+    --background: 220 20% 6%; /* Even deeper charcoal blue */
+    --foreground: 220 15% 92%; /* Brighter light cool grey */
+
+    --card: 220 20% 10%; /* Slightly darker charcoal for cards, bit more separation */
+    --card-foreground: 220 15% 90%;
+
+    --popover: 220 20% 9%; /* Darker popover, distinct from card */
+    --popover-foreground: 220 15% 90%;
+
+    --primary: 45 90% 60%; /* Slightly desaturated Muted Gold / Amber */
+    --primary-foreground: 220 20% 10%; 
+
+    --secondary: 210 15% 25%; /* Darker cool grey for secondary, slightly richer */
+    --secondary-foreground: 210 15% 88%;
+
+    --muted: 220 15% 20%; /* Darker grey for muted elements */
+    --muted-foreground: 220 10% 65%; 
+
+    --accent: 190 80% 55%; /* Slightly desaturated Bright Cyan/Teal */
+    --accent-foreground: 220 20% 10%; 
+
+    --destructive: 0 65% 55%; /* Desaturated red, slightly brighter */
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 15% 22%; /* Darker, subtle border */
+    --input: 220 15% 19%; /* Darker Input background */
+    --ring: 45 90% 60%; 
+    
+    /* --radius is same as :root */
+
+    --chart-1: 220 70% 55%;
+    --chart-2: 160 60% 50%;
+    --chart-3: 30 80% 60%;
+    --chart-4: 280 65% 65%;
+    --chart-5: 340 75% 60%;
+
+    --sidebar-background: 220 20% 7%; /* Adjusted for dark theme */
+    --sidebar-foreground: 220 15% 88%;
+    --sidebar-primary: 45 90% 60%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 190 80% 55%;
+    --sidebar-accent-foreground: 220 20% 8%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 45 90% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Font family is set in layout.tsx via Geist fonts */
+  }
+  /* Global transition for a smoother experience */
+  button, a, input[type="file"], div[role="button"], [data-radix-collection-item] {
+    @apply transition-all duration-200 ease-in-out;
+  }
+  ::selection {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+}
+
+/* Animation for fade-in effect */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); } 
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Subtle pop on hover for interactive elements */
+@keyframes subtlePop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); } 
+}
+.animate-subtlePop:hover {
+   /* Using direct transform can be smoother for simple scales */
+}
+
+/* Gentle slide-up for cards or sections */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(15px); } 
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slideUp {
+  animation: slideUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Transition for card hover elevation */
+.card-hover-elevate {
+  @apply transition-all duration-300 ease-in-out;
+}
+.card-hover-elevate:hover {
+  @apply shadow-xl transform -translate-y-1; /* Slightly more noticeable elevation for premium feel */
+}
+
+/* Styling for scrollbars - refined */
+::-webkit-scrollbar {
+  width: 8px; /* Thinner scrollbar */
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted) / 0.2); /* More transparent track */
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.5); /* Slightly more transparent thumb */
+  border-radius: 10px;
+  border: 1px solid hsl(var(--muted) / 0.2); /* Subtle border for thumb */
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.7); /* Darken on hover */
+}
+
+.poem-text-display {
+  white-space: pre-wrap;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 1.0rem; /* Slightly smaller for a more refined look */
+  line-height: 1.8; /* Increased line height for readability and elegance */
+  color: hsl(var(--foreground) / 0.9); /* Slightly softer text color */
+  padding: theme(spacing.6) theme(spacing.8); /* Increased horizontal padding */
+  border-radius: var(--radius);
+  background-color: hsl(var(--background)); /* Use background for a cleaner, embedded look */
+  border: 1px solid hsl(var(--border)); /* Subtle border */
+  box-shadow: inset 0 2px 4px hsl(var(--muted) / 0.05); /* More subtle inner shadow */
+  min-height: 240px; /* Adjusted min-height for better proportion */
+  max-height: 500px; /* Adjusted max-height */
+  overflow-y: auto;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.dark .poem-text-display {
+  background-color: hsl(var(--background)); 
+  color: hsl(var(--foreground) / 0.9);
+  border-color: hsl(var(--border));
+  box-shadow: inset 0 2px 4px hsl(var(--foreground) / 0.03);
+}
